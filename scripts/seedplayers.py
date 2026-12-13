@@ -33,7 +33,7 @@ def create_db():
 parser = argparse.ArgumentParser(prog="SQLite Test Script - Insert Test Users", description="Use this to test if specific users can do their specific moves")
 parser.add_argument("-f", "--file", action="store", nargs=1)
 parser.add_argument("-o", "--output", action="store", nargs=1)
-parser.add_argument("-e", "--entry", action="store")
+parser.add_argument("-e", "--entry", action="store", nargs="*")
 parser.add_argument("-d", "--delete", action="store", nargs=1)
 arguments = parser.parse_args()
 
@@ -54,7 +54,7 @@ elif arguments.entry and arguments.output:
     con = sqlite3.connect(arguments.output[0])
     cursor = con.cursor()
     create_db()
-    add_test_entry(arguments.entry)
+    add_test_entry(tuple(arguments.entry))
     print(f"Done! Outputted at db: {arguments.output[0]}.")
 elif arguments.delete:
     os.remove(arguments.delete[0])
